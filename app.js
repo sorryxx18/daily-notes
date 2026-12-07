@@ -208,7 +208,7 @@ function renderTodo(s) {
       return `<div class="q${here && cur.i === i ? " cur" : ""}"><div class="src">${i + 1}．${esc(q.point)}${q.mode === "review" ? "（複習）" : ""}</div><p>${esc(q.question)}</p>${opts}${unsure}</div>`;
     }).join("");
     return `<div class="set${here && cur.i < 0 ? " ready" : ""}" data-set="${set.set_no}">
-      <h2>第 ${set.set_no} 組${set.extra ? "（加碼）" : ""} <span class="note">${fmtTime(set.asked_at)}</span></h2>
+      <h2>${set.label ? esc(set.label) : `第 ${set.set_no} 組`}${set.extra ? "（加碼）" : ""} <span class="note">${fmtTime(set.asked_at)}</span></h2>
       ${qs}
       ${busy ? `<p class="note">已送出，批改中…（約 1 分鐘）</p>` : `<button class="submit" data-set="${set.set_no}">送出答案</button> <span class="err" id="err${set.set_no}"></span>`}
     </div>`;
@@ -273,7 +273,7 @@ function renderDone(s) {
     }).join("");
     // 助教當下的完整批改（和手機上看到的同一則）；最新一組預設展開，其餘預設收起
     const review = set.review ? `<details class="review" data-k="${set.set_no}-r" ${isOpen(`${set.set_no}-r`, n === 0) ? "open" : ""}><summary>助教完整講解</summary><div class="explain">${esc(plain(set.review))}</div></details>` : "";
-    return `<div class="set"><h2>第 ${set.set_no} 組　${score}/${set.questions.length} <span class="note">${fmtTime(set.answered_at)}</span></h2>${qs}${review}</div>`;
+    return `<div class="set"><h2>${set.label ? esc(set.label) : `第 ${set.set_no} 組`}　${score}/${set.questions.length} <span class="note">${fmtTime(set.answered_at)}</span></h2>${qs}${review}</div>`;
   }).join("") : `<p class="note">還沒有紀錄。</p>`;
   rememberOpen($("#tab-done"));
 }
